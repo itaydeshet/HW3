@@ -4,9 +4,6 @@ package il.ac.tau.cs.software1.polynomial;
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
 public class Polynomial {
-
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays
-	// only.
 	private double[] coefficients;
 
 	/*
