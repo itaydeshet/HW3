@@ -110,8 +110,14 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		if (coefficients.length == 0) {
+			return 0.0;
+		}
+		double sum = 0;
+		for (int i = 0; i < coefficients.length; i++) {
+			sum += coefficients[i] * Math.pow(x, i);
+		}
+		return sum;
 	}
 
 	/*
@@ -122,8 +128,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		double [] newCoefficients = new double[coefficients.length];
+		for (int i = 0; i < newCoefficients.length - 1; i++) {
+			newCoefficients[i] = coefficients[i+1] * (i+1);
+		}
+
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
