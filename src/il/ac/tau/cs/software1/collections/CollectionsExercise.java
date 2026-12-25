@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -11,10 +12,34 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
-		return null;
-	}
+		// Step 1: for every character, count in how many dictionaries it is mapped to
+		// each string
+		Map<Character, Map<String, Integer>> countsTable = new HashMap<>();
+		for (Map<Character, Set<String>> currentMap : mapsList) {
+			for (char c : currentMap.keySet()) {
+				if (!countsTable.containsKey(c)) {
+					countsTable.put(c, new HashMap<>());
+				}
+				Map<String, Integer> counts = countsTable.get(c);
+				for (String s : currentMap.get(c)) {
+					counts.put(s, counts.getOrDefault(s, 0) + 1);
+				}
+			}
+		}
 
+		// Step 2: for every character, take the largest count
+		Map<Character, Integer> maxMap = new HashMap<>();
+		for (char c : countsTable.keySet()) {
+			int max = 0;
+			for (int count : countsTable.get(c).values()) {
+				if (count > max) {
+					max = count;
+				}
+			}
+			maxMap.put(c, max);
+		}
+		return maxMap;
+	}
 	/*
 	 * @pre: p is a prime number
 	 * @pre: the numbers in lst are not negative
